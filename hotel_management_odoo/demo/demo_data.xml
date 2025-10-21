@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Products for Room Types -->
+        <record id="product_standard_room" model="product.product">
+            <field name="name">Standard Room Service</field>
+            <field name="type">service</field>
+            <field name="list_price">100.00</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="invoice_policy">order</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+
+        <record id="product_deluxe_room" model="product.product">
+            <field name="name">Deluxe Room Service</field>
+            <field name="type">service</field>
+            <field name="list_price">180.00</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="invoice_policy">order</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+
+        <record id="product_suite_room" model="product.product">
+            <field name="name">Suite Service</field>
+            <field name="type">service</field>
+            <field name="list_price">300.00</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="invoice_policy">order</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+
+        <!-- Room Types -->
+        <record id="room_type_standard" model="hotel.room.type">
+            <field name="name">Standard Room</field>
+            <field name="code">STD</field>
+            <field name="capacity">2</field>
+            <field name="list_price">100.00</field>
+            <field name="extra_bed_price">25.00</field>
+            <field name="description">Comfortable standard room with all basic amenities</field>
+            <field name="product_id" ref="product_standard_room"/>
+        </record>
+
+        <record id="room_type_deluxe" model="hotel.room.type">
+            <field name="name">Deluxe Room</field>
+            <field name="code">DLX</field>
+            <field name="capacity">3</field>
+            <field name="list_price">180.00</field>
+            <field name="extra_bed_price">30.00</field>
+            <field name="description">Spacious deluxe room with premium amenities</field>
+            <field name="product_id" ref="product_deluxe_room"/>
+        </record>
+
+        <record id="room_type_suite" model="hotel.room.type">
+            <field name="name">Suite</field>
+            <field name="code">STE</field>
+            <field name="capacity">4</field>
+            <field name="list_price">300.00</field>
+            <field name="extra_bed_price">40.00</field>
+            <field name="description">Luxury suite with separate living area</field>
+            <field name="product_id" ref="product_suite_room"/>
+        </record>
+
+        <!-- Amenities -->
+        <record id="amenity_wifi" model="hotel.amenities">
+            <field name="name">WiFi</field>
+            <field name="icon">wifi</field>
+            <field name="description">High-speed wireless internet</field>
+        </record>
+
+        <record id="amenity_tv" model="hotel.amenities">
+            <field name="name">TV</field>
+            <field name="icon">tv</field>
+            <field name="description">Flat screen TV with cable</field>
+        </record>
+
+        <record id="amenity_ac" model="hotel.amenities">
+            <field name="name">Air Conditioning</field>
+            <field name="icon">wind</field>
+            <field name="description">Climate control</field>
+        </record>
+
+        <record id="amenity_minibar" model="hotel.amenities">
+            <field name="name">Mini Bar</field>
+            <field name="icon">coffee</field>
+            <field name="description">Stocked mini refrigerator</field>
+        </record>
+
+        <!-- Rooms Floor 1 -->
+        <record id="room_101" model="hotel.room">
+            <field name="name">Room 101</field>
+            <field name="room_number">101</field>
+            <field name="floor">1</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_standard"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac')])]"/>
+        </record>
+
+        <record id="room_102" model="hotel.room">
+            <field name="name">Room 102</field>
+            <field name="room_number">102</field>
+            <field name="floor">1</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_standard"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac')])]"/>
+        </record>
+
+        <record id="room_103" model="hotel.room">
+            <field name="name">Room 103</field>
+            <field name="room_number">103</field>
+            <field name="floor">1</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_deluxe"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <record id="room_104" model="hotel.room">
+            <field name="name">Room 104</field>
+            <field name="room_number">104</field>
+            <field name="floor">1</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_deluxe"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <!-- Rooms Floor 2 -->
+        <record id="room_201" model="hotel.room">
+            <field name="name">Room 201</field>
+            <field name="room_number">201</field>
+            <field name="floor">2</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_suite"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <record id="room_202" model="hotel.room">
+            <field name="name">Room 202</field>
+            <field name="room_number">202</field>
+            <field name="floor">2</field>
+            <field name="status">maintenance</field>
+            <field name="room_type_id" ref="room_type_suite"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <!-- Rooms Floor 3 -->
+        <record id="room_301" model="hotel.room">
+            <field name="name">Room 301</field>
+            <field name="room_number">301</field>
+            <field name="floor">3</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_standard"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac')])]"/>
+        </record>
+
+        <record id="room_302" model="hotel.room">
+            <field name="name">Room 302</field>
+            <field name="room_number">302</field>
+            <field name="floor">3</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_standard"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac')])]"/>
+        </record>
+
+        <record id="room_303" model="hotel.room">
+            <field name="name">Room 303</field>
+            <field name="room_number">303</field>
+            <field name="floor">3</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_deluxe"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <record id="room_304" model="hotel.room">
+            <field name="name">Room 304</field>
+            <field name="room_number">304</field>
+            <field name="floor">3</field>
+            <field name="status">available</field>
+            <field name="room_type_id" ref="room_type_deluxe"/>
+            <field name="amenity_ids" eval="[(6, 0, [ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_ac'), ref('amenity_minibar')])]"/>
+        </record>
+
+        <!-- Demo Guests -->
+        <record id="guest_john_doe" model="hotel.guest">
+            <field name="name">John Doe</field>
+            <field name="email">john.doe@email.com</field>
+            <field name="phone">+1-555-0101</field>
+            <field name="mobile">+1-555-0102</field>
+            <field name="id_type">passport</field>
+            <field name="id_number">P1234567</field>
+            <field name="gender">male</field>
+            <field name="street">123 Main Street</field>
+            <field name="city">New York</field>
+        </record>
+
+        <record id="guest_jane_smith" model="hotel.guest">
+            <field name="name">Jane Smith</field>
+            <field name="email">jane.smith@email.com</field>
+            <field name="phone">+1-555-0201</field>
+            <field name="mobile">+1-555-0202</field>
+            <field name="id_type">drivers_license</field>
+            <field name="id_number">DL9876543</field>
+            <field name="gender">female</field>
+            <field name="vip">True</field>
+            <field name="street">456 Park Avenue</field>
+            <field name="city">Los Angeles</field>
+        </record>
+
+        <record id="guest_bob_wilson" model="hotel.guest">
+            <field name="name">Bob Wilson</field>
+            <field name="email">bob.wilson@email.com</field>
+            <field name="mobile">+1-555-0301</field>
+            <field name="id_type">passport</field>
+            <field name="id_number">P7654321</field>
+            <field name="gender">male</field>
+            <field name="street">789 Oak Drive</field>
+            <field name="city">Chicago</field>
+        </record>
+
+        <record id="guest_sarah_johnson" model="hotel.guest">
+            <field name="name">Sarah Johnson</field>
+            <field name="email">sarah.johnson@email.com</field>
+            <field name="phone">+1-555-0401</field>
+            <field name="mobile">+1-555-0402</field>
+            <field name="id_type">passport</field>
+            <field name="id_number">P8888888</field>
+            <field name="gender">female</field>
+            <field name="street">321 Elm Street</field>
+            <field name="city">Miami</field>
+        </record>
+
+        <record id="guest_michael_brown" model="hotel.guest">
+            <field name="name">Michael Brown</field>
+            <field name="email">michael.brown@email.com</field>
+            <field name="phone">+1-555-0501</field>
+            <field name="mobile">+1-555-0502</field>
+            <field name="id_type">drivers_license</field>
+            <field name="id_number">DL5555555</field>
+            <field name="gender">male</field>
+            <field name="vip">True</field>
+            <field name="street">654 Pine Road</field>
+            <field name="city">San Francisco</field>
+        </record>
+
+        <record id="guest_emily_davis" model="hotel.guest">
+            <field name="name">Emily Davis</field>
+            <field name="email">emily.davis@email.com</field>
+            <field name="phone">+1-555-0601</field>
+            <field name="mobile">+1-555-0602</field>
+            <field name="id_type">passport</field>
+            <field name="id_number">P9999999</field>
+            <field name="gender">female</field>
+            <field name="street">987 Maple Lane</field>
+            <field name="city">Boston</field>
+        </record>
+
+        <record id="guest_david_miller" model="hotel.guest">
+            <field name="name">David Miller</field>
+            <field name="email">david.miller@email.com</field>
+            <field name="phone">+1-555-0701</field>
+            <field name="id_type">national_id</field>
+            <field name="id_number">NID1111111</field>
+            <field name="gender">male</field>
+            <field name="street">147 Cedar Avenue</field>
+            <field name="city">Seattle</field>
+        </record>
+
+        <record id="guest_lisa_anderson" model="hotel.guest">
+            <field name="name">Lisa Anderson</field>
+            <field name="email">lisa.anderson@email.com</field>
+            <field name="mobile">+1-555-0801</field>
+            <field name="id_type">passport</field>
+            <field name="id_number">P2222222</field>
+            <field name="gender">female</field>
+            <field name="street">258 Birch Court</field>
+            <field name="city">Denver</field>
+        </record>
+
+        <!-- Demo Bookings -->
+        <record id="booking_1" model="hotel.booking">
+            <field name="guest_id" ref="guest_john_doe"/>
+            <field name="room_id" ref="room_101"/>
+            <field name="check_in_date" eval="(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="adults">2</field>
+            <field name="children">0</field>
+            <field name="room_rate">100.00</field>
+            <field name="state">confirmed</field>
+        </record>
+
+        <record id="booking_2" model="hotel.booking">
+            <field name="guest_id" ref="guest_jane_smith"/>
+            <field name="room_id" ref="room_103"/>
+            <field name="check_in_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="adults">2</field>
+            <field name="children">1</field>
+            <field name="room_rate">180.00</field>
+            <field name="state">checked_in</field>
+        </record>
+
+        <record id="booking_3" model="hotel.booking">
+            <field name="guest_id" ref="guest_bob_wilson"/>
+            <field name="room_id" ref="room_104"/>
+            <field name="check_in_date" eval="(datetime.now() + timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=8)).strftime('%Y-%m-%d')"/>
+            <field name="adults">1</field>
+            <field name="children">0</field>
+            <field name="room_rate">180.00</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="booking_4" model="hotel.booking">
+            <field name="guest_id" ref="guest_sarah_johnson"/>
+            <field name="room_id" ref="room_201"/>
+            <field name="check_in_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="adults">2</field>
+            <field name="children">0</field>
+            <field name="room_rate">300.00</field>
+            <field name="state">checked_in</field>
+        </record>
+
+        <record id="booking_5" model="hotel.booking">
+            <field name="guest_id" ref="guest_michael_brown"/>
+            <field name="room_id" ref="room_301"/>
+            <field name="check_in_date" eval="(datetime.now() + timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="adults">1</field>
+            <field name="children">0</field>
+            <field name="room_rate">100.00</field>
+            <field name="state">confirmed</field>
+        </record>
+
+        <record id="booking_6" model="hotel.booking">
+            <field name="guest_id" ref="guest_emily_davis"/>
+            <field name="room_id" ref="room_302"/>
+            <field name="check_in_date" eval="(datetime.now() + timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="adults">2</field>
+            <field name="children">1</field>
+            <field name="room_rate">100.00</field>
+            <field name="extra_beds">1</field>
+            <field name="state">confirmed</field>
+        </record>
+
+        <record id="booking_7" model="hotel.booking">
+            <field name="guest_id" ref="guest_david_miller"/>
+            <field name="room_id" ref="room_303"/>
+            <field name="check_in_date" eval="(datetime.now() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="(datetime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="adults">2</field>
+            <field name="children">0</field>
+            <field name="room_rate">180.00</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="booking_8" model="hotel.booking">
+            <field name="guest_id" ref="guest_lisa_anderson"/>
+            <field name="room_id" ref="room_304"/>
+            <field name="check_in_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="check_out_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="adults">1</field>
+            <field name="children">0</field>
+            <field name="room_rate">180.00</field>
+            <field name="state">checked_in</field>
+        </record>
+
+        <!-- Housekeeping Tasks -->
+        <record id="housekeeping_task_1" model="hotel.housekeeping">
+            <field name="room_id" ref="room_102"/>
+            <field name="task_type">cleaning</field>
+            <field name="scheduled_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="priority">2</field>
+            <field name="state">todo</field>
+            <field name="description">Daily cleaning required</field>
+        </record>
+
+        <record id="housekeeping_task_2" model="hotel.housekeeping">
+            <field name="room_id" ref="room_103"/>
+            <field name="task_type">turndown</field>
+            <field name="scheduled_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="priority">1</field>
+            <field name="state">todo</field>
+            <field name="description">Evening turndown service for VIP guest</field>
+        </record>
+
+        <record id="housekeeping_task_3" model="hotel.housekeeping">
+            <field name="room_id" ref="room_202"/>
+            <field name="task_type">maintenance</field>
+            <field name="scheduled_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="priority">3</field>
+            <field name="state">in_progress</field>
+            <field name="description">Fix air conditioning unit</field>
+        </record>
+
+        <record id="housekeeping_task_4" model="hotel.housekeeping">
+            <field name="room_id" ref="room_201"/>
+            <field name="task_type">inspection</field>
+            <field name="scheduled_date" eval="datetime.now().strftime('%Y-%m-%d')"/>
+            <field name="priority">1</field>
+            <field name="state">todo</field>
+            <field name="description">Post-checkout inspection</field>
+        </record>
+
+        <record id="housekeeping_task_5" model="hotel.housekeeping">
+            <field name="room_id" ref="room_301"/>
+            <field name="task_type">deep_clean</field>
+            <field name="scheduled_date" eval="(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="priority">2</field>
+            <field name="state">todo</field>
+            <field name="description">Scheduled deep cleaning</field>
+        </record>
+
+    </data>
+</odoo>

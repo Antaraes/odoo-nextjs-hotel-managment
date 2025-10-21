@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Customer Invoices Journal -->
+        <record id="account_journal_hotel_sales" model="account.journal">
+            <field name="name">Hotel Sales</field>
+            <field name="code">HSAL</field>
+            <field name="type">sale</field>
+            <field name="show_on_dashboard" eval="True"/>
+        </record>
+
+        <!-- Customer Payments Journal -->
+        <record id="account_journal_hotel_cash" model="account.journal"> 
+            <field name="name">Hotel Cash</field>
+            <field name="code">HCSH</field>
+            <field name="type">cash</field>
+            <field name="show_on_dashboard" eval="True"/>
+        </record>
+
+        <!-- Bank Journal -->
+        <record id="account_journal_hotel_bank" model="account.journal">
+            <field name="name">Hotel Bank</field>
+            <field name="code">HBNK</field>
+            <field name="type">bank</field>
+            <field name="show_on_dashboard" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

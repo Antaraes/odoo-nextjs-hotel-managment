@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Hotel Booking Sequence -->
+        <record id="seq_hotel_booking" model="ir.sequence">
+            <field name="name">Hotel Booking</field>
+            <field name="code">hotel.booking</field>
+            <field name="prefix">HB</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Restaurant Reservation Sequence -->
+        <record id="seq_restaurant_reservation" model="ir.sequence">
+            <field name="name">Restaurant Reservation</field>
+            <field name="code">hotel.restaurant.reservation</field>
+            <field name="prefix">RR</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Restaurant Order Sequence -->
+        <record id="seq_restaurant_order" model="ir.sequence">
+            <field name="name">Restaurant Order</field>
+            <field name="code">hotel.restaurant.order</field>
+            <field name="prefix">RO</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Spa Booking Sequence -->
+        <record id="seq_spa_booking" model="ir.sequence">
+            <field name="name">Spa Booking</field>
+            <field name="code">hotel.spa.booking</field>
+            <field name="prefix">SPA</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Event Booking Sequence -->
+        <record id="seq_event_booking" model="ir.sequence">
+            <field name="name">Event Booking</field>
+            <field name="code">hotel.event.booking</field>
+            <field name="prefix">EVT</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Concierge Request Sequence -->
+        <record id="seq_concierge_request" model="ir.sequence">
+            <field name="name">Concierge Request</field>
+            <field name="code">hotel.concierge.request</field>
+            <field name="prefix">CR</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Transportation Sequence -->
+        <record id="seq_transportation" model="ir.sequence">
+            <field name="name">Transportation</field>
+            <field name="code">hotel.transportation</field>
+            <field name="prefix">TRN</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Loyalty Membership Sequence -->
+        <record id="seq_loyalty_membership" model="ir.sequence">
+            <field name="name">Loyalty Membership</field>
+            <field name="code">hotel.loyalty.membership</field>
+            <field name="prefix">LM</field>
+            <field name="padding">6</field>
+            <field name="number_next">1000</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Inventory Movement Sequence -->
+        <record id="seq_inventory_movement" model="ir.sequence">
+            <field name="name">Inventory Movement</field>
+            <field name="code">hotel.inventory.movement</field>
+            <field name="prefix">INV</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Asset Maintenance Sequence -->
+        <record id="seq_asset_maintenance" model="ir.sequence">
+            <field name="name">Asset Maintenance</field>
+            <field name="code">hotel.asset.maintenance</field>
+            <field name="prefix">MNT</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Guest Feedback Sequence -->
+        <record id="seq_guest_feedback" model="ir.sequence">
+            <field name="name">Guest Feedback</field>
+            <field name="code">hotel.guest.feedback</field>
+            <field name="prefix">FB</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Guest Survey Sequence -->
+        <record id="seq_guest_survey" model="ir.sequence">
+            <field name="name">Guest Survey</field>
+            <field name="code">hotel.guest.survey</field>
+            <field name="prefix">SV</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Incident Report Sequence -->
+        <record id="seq_incident" model="ir.sequence">
+            <field name="name">Incident Report</field>
+            <field name="code">hotel.incident</field>
+            <field name="prefix">INC</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Hotel Folio Sequence -->
+        <record id="seq_hotel_folio" model="ir.sequence">
+            <field name="name">Hotel Folio</field>
+            <field name="code">hotel.folio</field>
+            <field name="prefix">HF</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Housekeeping Task Sequence -->
+        <record id="seq_housekeeping" model="ir.sequence">
+            <field name="name">Housekeeping Task</field>
+            <field name="code">hotel.housekeeping</field>
+            <field name="prefix">HK</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>
